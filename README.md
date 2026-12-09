@@ -22,6 +22,7 @@ After you edit a file, click the reload arrow on the Veil card in `chrome://exte
 | Focus / On, Focus / Off, What Focus hides, Premium analytics | `extension/popup.html`, `popup.css`, `popup.js` |
 | Settings / Options page | `extension/options.html`, `options.css`, `options.js` |
 | Toggle, Checkbox, Veiled number, Button, icons | `extension/shared/ui.css`, `extension/icons/ui/*.svg` |
+| App icon (16, 32, 48, 128 px) | `extension/icons/app/` |
 | Inter font (400, 500, 600) | `extension/fonts/` |
 | Color, spacing, radius tokens | `extension/shared/tokens.css` |
 | Hiding things on x.com | `extension/content/content.js`, `content.css` |
@@ -39,7 +40,6 @@ Settings live in `chrome.storage.sync`, so they follow your Chrome profile. Ever
 - **x.com markup changes often.** The rules use X's `data-testid` and `aria` attributes. If something stops hiding, `content/content.css` is the place to update.
 - **Premium analytics** finds a stat by its label on the analytics page and veils the number next to it. If the label belongs to a chart legend (for example Posts / Replies), Veil blurs the whole chart, blocks its hover tooltip and veils the axis numbers, because the bars would give the number away. A chart is blurred if any of its series is hidden, so Posts blurs along with Replies. X's analytics page wasn't available to test against, so this is best-effort. Unhidden stats show the last value Veil read there. Until it reads one, the value spot is empty.
 - **Notification badge: "Show replies to you only".** Veil hides the unread count and the "(3)" in the tab title, and sends the bell to Mentions. It doesn't show a replies-only count yet, because X doesn't expose one.
-- **Extension icon.** There's no app icon yet, so Chrome shows its default letter icon.
 - **Bio feed** reads author bios from the timeline data X already downloads (content/bios.js runs in the page to see it; nothing is sent anywhere). Home then shows only posts whose author’s bio or name has one of your words, as whole words in any case. A post waits, hidden, until its author’s bio arrives. Veil can’t make X send more of these people: it filters what X loads, so scrolling loads more. If X changes its data format, Bio feed may hide everything; turn it off and open an issue.
 - **News and sports** hides X’s extra sidebar cards, such as Today’s News and NFL scores. X gives them no stable id, so Veil hides every rounded card in the sidebar except search, trends and who to follow (those have their own switches). If a card you want ever disappears, this switch is the one to turn off.
 - **Your followers and following** veils the two counts on your own profile (links to /you/following and /you/followers) and keeps the words. Other people's profiles are unchanged.
