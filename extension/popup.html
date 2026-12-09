@@ -133,19 +133,27 @@
         <div class="option option-master" data-row-for="bioFeed.on">
           <div class="text">
             <p class="t-label-md c-primary" id="l-bio">Show only these bios</p>
-            <p class="t-body-sm c-tertiary">Home shows posts from people whose bio has a word below</p>
+            <p class="t-body-sm c-tertiary">Only people who match below</p>
           </div>
           <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-bio" data-setting="bioFeed.on"></button>
         </div>
       </div>
       <div class="words-block">
-          <div class="words" data-words>
+          <div class="words" data-words="words">
             <label class="t-label-md c-primary" for="p-word-input">Bio words</label>
             <div class="word-field">
               <input class="t-body-md" id="p-word-input" type="text" placeholder="Add a word, like Founder" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
             </div>
             <p class="t-caption c-secondary">Press Enter to add. Whole words, any case.</p>
             <ul class="chips" data-word-list aria-label="Bio words"></ul>
+          </div>
+          <div class="words" data-words="locations">
+            <label class="t-label-md c-primary" for="p-loc-input">Locations</label>
+            <div class="word-field">
+              <input class="t-body-md" id="p-loc-input" type="text" placeholder="Add a place, like San Francisco" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
+            </div>
+            <p class="t-caption c-secondary">From their profile. Leave empty for anywhere.</p>
+            <ul class="chips" data-word-list aria-label="Locations"></ul>
           </div>
       </div>
     </section>

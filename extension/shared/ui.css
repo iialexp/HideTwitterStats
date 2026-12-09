@@ -217,4 +217,4 @@ button { font: inherit; color: inherit; margin: 0; }
 .chip-remove:hover { background: var(--bg-hover); }
 .chip-remove:hover .icon { color: var(--text-primary); }
 .chip-remove:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
-.chips-empty { padding: 3px 0; }
+.chips-empty { padding: 2px 0; }

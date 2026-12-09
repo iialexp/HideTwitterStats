@@ -1,6 +1,6 @@
 /* Veil Bio feed, page side. Runs in the page (MAIN world) because only the page sees X's own
    data. It reads author bios from the timeline data X already downloads (no extra requests)
-   and passes { handle: bio } to content.js. Nothing leaves your browser. */
+   and passes { handle: { text, loc } } to content.js. Nothing leaves your browser. */
 (function () {
   if (window.__veilBios) return;
   window.__veilBios = true;
@@ -15,7 +15,9 @@
         : node.profile_bio && typeof node.profile_bio.description === 'string' ? node.profile_bio.description : null;
       if (handle && bio !== null) {
         const name = (node.core && node.core.name) || legacy.name || '';
-        out[handle.toLowerCase()] = name + '\n' + bio; // match the bio and the display name
+        const loc = (node.location && typeof node.location.location === 'string' && node.location.location)
+          || (typeof legacy.location === 'string' ? legacy.location : '');
+        out[handle.toLowerCase()] = { text: name + '\n' + bio, loc }; // bio + display name, and profile location
       }
     }
     for (const k in node) {

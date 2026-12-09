@@ -76,7 +76,8 @@ h1, h2 { margin: 0; }
 .stat .stat-value { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; }
 
 .row-words { padding-bottom: var(--spacing-lg); }
-.row-words .words { flex: 1 0 0; }
+.row-words { flex-direction: column; align-items: stretch; }
+.row-words .words { width: 100%; }
 
 /* Shortcut keys */
 .shortcut { display: flex; align-items: center; gap: var(--spacing-xs); flex-shrink: 0; }

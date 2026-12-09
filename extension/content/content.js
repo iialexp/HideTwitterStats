@@ -36,7 +36,10 @@
       'veil-writing': settings.writingMode,
     };
     for (const [c, v] of Object.entries(cls)) html.classList.toggle(c, v);
-    bioRe = S.bioActive(settings) ? S.bioPattern(settings.bioFeed.words) : null;
+    const bioOn = S.bioActive(settings);
+    bioRe = bioOn ? S.bioPattern(settings.bioFeed.words) : null; // null: any bio
+    locRe = bioOn ? S.bioPattern(settings.bioFeed.locations) : null; // null: anywhere
+    bioFilter = bioOn;
     html.dataset.veilRoute = route();
     redirectNotifications();
     scan();
@@ -82,10 +85,11 @@
 
   /* ---------- Bio feed ----------
      bios.js (page side) reads author bios from X's timeline data and posts them here.
-     On Home, each post stays only if its author's bio has one of your words. Your own posts stay.
+     On Home, each post stays only if its author's bio has one of your words and, when you
+     listed places, their profile location has one of them. Your own posts stay.
      A post whose author's bio has not arrived yet waits, hidden, and is checked again when it does. */
-  const bios = new Map(); // handle -> "name\nbio"
-  let bioRe = null;
+  const bios = new Map(); // handle -> { text: "name\nbio", loc }
+  let bioRe = null, locRe = null, bioFilter = false;
   window.addEventListener('message', (e) => {
     if (e.source !== window || !e.data || e.data.source !== 'veil-bios') return;
     for (const [h, b] of Object.entries(e.data.bios)) bios.set(h, b);
@@ -102,7 +106,7 @@
   function filterBioFeed() {
     const col = document.querySelector('[data-testid="primaryColumn"]');
     if (!col) return;
-    const on = bioRe && html.dataset.veilRoute === 'home';
+    const on = bioFilter && html.dataset.veilRoute === 'home';
     for (const cell of col.querySelectorAll('[data-testid="cellInnerDiv"]')) {
       const article = cell.querySelector('article[data-testid="tweet"]');
       let state = null;
@@ -111,7 +115,11 @@
         if (!who) state = null;
         else if (who === ownHandle) state = 'match';
         else if (!bios.has(who)) state = 'wait';
-        else state = bioRe.test(bios.get(who)) ? 'match' : 'miss';
+        else {
+          const b = bios.get(who);
+          const ok = (!bioRe || bioRe.test(b.text)) && (!locRe || locRe.test(b.loc));
+          state = ok ? 'match' : 'miss';
+        }
       }
       if (state) cell.setAttribute('data-veil-bio', state);
       else cell.removeAttribute('data-veil-bio');
@@ -254,7 +262,7 @@
       const r = route();
       if (html.dataset.veilRoute !== r) { html.dataset.veilRoute = r; redirectNotifications(); }
       markPosts(document);
-      if (bioRe || document.querySelector('[data-veil-bio]')) filterBioFeed();
+      if (bioFilter || document.querySelector('[data-veil-bio]')) filterBioFeed();
       if (html.classList.contains('veil-news')) markNews();
       if (html.classList.contains('veil-follow')) markFollowCounts();
       if (html.classList.contains('veil-analytics')) veilAnalytics();

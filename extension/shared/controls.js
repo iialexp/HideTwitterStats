@@ -82,38 +82,43 @@
     });
   }
 
-  /* Bio words: type a word and press Enter (or Add); the x on a chip removes it. */
+  /* Bio feed lists: data-words="words" (bio words) or "locations". Type and press Enter;
+     the x on a chip removes it. */
+  const EMPTY = { words: 'Any bio.', locations: 'Anywhere.' };
+
   function bindWords(getState, save) {
-    const words = () => (getState() ? getState().bioFeed.words : []);
-    const add = (input) => {
-      const w = input.value.replace(/\s+/g, ' ').trim();
-      input.value = '';
-      if (!w || words().some((x) => x.toLowerCase() === w.toLowerCase())) return;
-      save({ bioFeed: { words: words().concat(w) } });
-    };
     document.querySelectorAll('[data-words]').forEach((box) => {
+      const key = box.dataset.words;
+      const list = () => (getState() ? getState().bioFeed[key] : []);
+      const put = (v) => save({ bioFeed: { [key]: v } });
       const input = box.querySelector('[data-word-input]');
+      const add = () => {
+        const w = input.value.replace(/\s+/g, ' ').trim();
+        input.value = '';
+        if (!w || list().some((x) => x.toLowerCase() === w.toLowerCase())) return;
+        put(list().concat(w));
+      };
       input.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); add(input); }
-        else if (e.key === 'Backspace' && !input.value && words().length) {
-          save({ bioFeed: { words: words().slice(0, -1) } });
-        }
+        if (e.key === 'Enter' || (e.key === ',' && key === 'words')) { e.preventDefault(); add(); }
+        else if (e.key === 'Backspace' && !input.value && list().length) put(list().slice(0, -1));
       });
-      input.addEventListener('blur', () => add(input)); // a typed word is kept when you click away
+      input.addEventListener('blur', add); // a typed entry is kept when you click away
       box.querySelector('[data-word-list]').addEventListener('click', (e) => {
         const x = e.target.closest('[data-remove]');
         if (!x) return;
         const i = Number(x.dataset.remove);
-        save({ bioFeed: { words: words().filter((_, j) => j !== i) } });
+        put(list().filter((_, j) => j !== i));
         input.focus();
       });
     });
   }
 
   function renderWords(s) {
-    document.querySelectorAll('[data-word-list]').forEach((list) => {
-      list.textContent = '';
-      s.bioFeed.words.forEach((w, i) => {
+    document.querySelectorAll('[data-words]').forEach((box) => {
+      const key = box.dataset.words;
+      const listEl = box.querySelector('[data-word-list]');
+      listEl.textContent = '';
+      s.bioFeed[key].forEach((w, i) => {
         const li = document.createElement('li');
         li.className = 'chip';
         const t = document.createElement('span');
@@ -126,22 +131,25 @@
         x.setAttribute('aria-label', 'Remove ' + w);
         x.innerHTML = '<span class="icon icon-x" aria-hidden="true"></span>';
         li.append(t, x);
-        list.appendChild(li);
+        listEl.appendChild(li);
       });
-      if (!s.bioFeed.words.length) {
+      if (!s.bioFeed[key].length) {
         const li = document.createElement('li');
         li.className = 'chips-empty t-body-sm c-tertiary';
-        li.textContent = 'No words yet. Bio feed needs at least one.';
-        list.appendChild(li);
+        li.textContent = EMPTY[key];
+        listEl.appendChild(li);
       }
     });
   }
 
-  /* "On · 3 words", "Off" */
+  /* "On · 3 words", "On · 3 words, 1 place", "Off" */
   function bioValue(s) {
     if (!s.bioFeed.on) return 'Off';
-    const n = s.bioFeed.words.length;
-    return n ? 'On · ' + n + (n === 1 ? ' word' : ' words') : 'Add a word';
+    const w = s.bioFeed.words.length, l = s.bioFeed.locations.length;
+    const parts = [];
+    if (w) parts.push(w + (w === 1 ? ' word' : ' words'));
+    if (l) parts.push(l + (l === 1 ? ' place' : ' places'));
+    return parts.length ? 'On · ' + parts.join(', ') : 'Add a word';
   }
 
   root.VeilControls = { getPath, patchFor, bindToggles, renderToggles, buildStats, renderStats, bindWords, renderWords, bioValue };

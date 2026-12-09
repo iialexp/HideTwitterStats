@@ -65,6 +65,7 @@
     bioFeed: {
       on: false,
       words: ['Founder', 'CEO', 'Design Engineer'], // shown in the Home feed when their bio has one
+      locations: [], // and, if any, their profile location has one. Empty: anywhere.
     },
     focusOnOpen: true,
     focusOffWhileWriting: false,
@@ -123,9 +124,9 @@
     return s.focus && !(s.writingMode && s.focusOffWhileWriting);
   }
 
-  /* Bio feed: on, with at least one word. */
+  /* Bio feed: on, with at least one word or location. */
   function bioActive(s) {
-    return !!(s.bioFeed && s.bioFeed.on && s.bioFeed.words.length);
+    return !!(s.bioFeed && s.bioFeed.on && (s.bioFeed.words.length || s.bioFeed.locations.length));
   }
 
   /* One pattern for all words: whole words, any case. "CEO" matches "CEO of Acme", not "procedure". */
