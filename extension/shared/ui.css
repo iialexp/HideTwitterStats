@@ -35,7 +35,6 @@ button { font: inherit; color: inherit; margin: 0; }
 .t-label-sm { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.1px; }
 .t-body-md { font-size: 14px; line-height: 20px; font-weight: 400; }
 .t-body-sm { font-size: 13px; line-height: 18px; font-weight: 400; }
-.t-caption { font-size: 12px; line-height: 16px; font-weight: 400; }
 .c-primary { color: var(--text-primary); }
 .c-secondary { color: var(--text-secondary); }
 .c-tertiary { color: var(--text-tertiary); }
@@ -62,7 +61,6 @@ button { font: inherit; color: inherit; margin: 0; }
 .icon-chevron-right::before { --icon: url("../icons/ui/chevron-right.svg"); width: 5.5px; height: 9.5px; }
 .icon-chevron-down::before { --icon: url("../icons/ui/chevron-down.svg"); width: 9.5px; height: 5.5px; }
 .icon-arrow-left::before { --icon: url("../icons/ui/arrow-left.svg"); width: 10.83px; height: 9.5px; }
-.icon-x::before { --icon: url("../icons/ui/x.svg"); width: 8.5px; height: 8.5px; }
 .icon-check { width: 14px; height: 14px; }
 .icon-check::before { --icon: url("../icons/ui/check.svg"); width: 9.67px; height: 7.92px; }
 
@@ -164,57 +162,3 @@ button { font: inherit; color: inherit; margin: 0; }
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
-
-/* Bio words: Input (40px field) and removable chips. The chip is Badge / Neutral with an x. */
-.words { display: flex; flex-direction: column; gap: var(--spacing-xs); }
-.word-field {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-sm);
-  height: 40px;
-  padding: 0 var(--spacing-md);
-  border: 1px solid var(--border-default);
-  border-radius: var(--radius-md);
-  background: var(--bg-surface);
-}
-.word-field:focus-within { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--border-focus-ring); }
-.word-field input {
-  flex: 1 0 0;
-  min-width: 0;
-  height: 100%;
-  padding: 0;
-  border: 0;
-  outline: none;
-  background: none;
-  color: var(--text-primary);
-  font-family: inherit;
-}
-.word-field input::placeholder { color: var(--text-tertiary); }
-.chips { display: flex; flex-wrap: wrap; gap: var(--spacing-xs); margin: var(--spacing-xs) 0 0; padding: 0; list-style: none; }
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  height: 26px;
-  padding: 0 3px 0 var(--spacing-sm);
-  border-radius: var(--radius-full);
-  background: var(--bg-subtle);
-  color: var(--text-secondary);
-}
-.chip-remove {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-full);
-  background: none;
-  cursor: pointer;
-}
-.chip-remove .icon { width: 12px; height: 12px; color: var(--text-tertiary); }
-.chip-remove:hover { background: var(--bg-hover); }
-.chip-remove:hover .icon { color: var(--text-primary); }
-.chip-remove:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
-.chips-empty { padding: 2px 0; }

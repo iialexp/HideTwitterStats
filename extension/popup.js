@@ -22,8 +22,6 @@
     document.getElementById('analytics-value').textContent = hidden + ' of ' + total;
     document.getElementById('analytics-count').textContent = 'Hiding ' + hidden + ' of ' + total + ' stats';
     C.renderStats(statsEl, s);
-    document.getElementById('bio-value').textContent = C.bioValue(s);
-    C.renderWords(s);
   }
 
   async function save(patch) { render(await S.save(patch)); }
@@ -39,13 +37,12 @@
     if (nav) go(nav.dataset.go);
   });
 
-  // Preview a sub-screen directly: popup.html?view=hides, ?view=analytics or ?view=bio
+  // Preview a sub-screen directly: popup.html?view=hides or ?view=analytics
   const startView = new URLSearchParams(location.search).get('view');
   if (startView) go(startView);
 
   C.bindToggles(() => state, save);
   C.buildStats(statsEl, save);
-  C.bindWords(() => state, save);
   S.load().then(render);
   S.onChange(render);
 })();

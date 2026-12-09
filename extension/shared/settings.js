@@ -62,11 +62,6 @@
       bookmarks: false, shares: true,
       newFollowers: true, unfollows: true,
     },
-    bioFeed: {
-      on: false,
-      words: ['Founder', 'CEO', 'Design Engineer'], // shown in the Home feed when their bio has one
-      locations: [], // and, if any, their profile location has one. Empty: anywhere.
-    },
     focusOnOpen: true,
     focusOffWhileWriting: false,
     leaveWritingAfterPost: true,
@@ -124,19 +119,6 @@
     return s.focus && !(s.writingMode && s.focusOffWhileWriting);
   }
 
-  /* Bio feed: on, with at least one word or location. */
-  function bioActive(s) {
-    return !!(s.bioFeed && s.bioFeed.on && (s.bioFeed.words.length || s.bioFeed.locations.length));
-  }
-
-  /* One pattern for all words: whole words, any case. "CEO" matches "CEO of Acme", not "procedure". */
-  function bioPattern(words) {
-    const esc = words.map((w) => w.trim()).filter(Boolean)
-      .map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+'));
-    if (!esc.length) return null;
-    return new RegExp('(^|[^\\p{L}\\p{N}])(' + esc.join('|') + ')(?=$|[^\\p{L}\\p{N}])', 'iu');
-  }
-
   function listJoin(parts) {
     if (parts.length === 0) return '';
     if (parts.length === 1) return parts[0];
@@ -147,7 +129,7 @@
   function summary(s) {
     if (!s.focus) return 'Twitter looks as usual.';
     const parts = [];
-    if (s.hide.homeFeed && !bioActive(s)) parts.push('your feed');
+    if (s.hide.homeFeed) parts.push('your feed');
     if (s.hide.trends) parts.push('trends');
     if (s.hide.todaysNews) parts.push('news and sports');
     if (s.hide.whoToFollow) parts.push('who to follow');
@@ -169,6 +151,6 @@
   root.VeilSettings = {
     KEY, DEFAULTS, STATS, STAT_IDS,
     load, save, reset, onChange,
-    hiddenStatCount, hiddenCount, focusActive, summary, applyTheme, bioActive, bioPattern,
+    hiddenStatCount, hiddenCount, focusActive, summary, applyTheme,
   };
 })(typeof self !== 'undefined' ? self : this);

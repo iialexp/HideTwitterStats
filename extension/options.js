@@ -17,7 +17,6 @@
     document.getElementById('analytics-value').textContent =
       S.hiddenStatCount(s) + ' of ' + S.STAT_IDS.length + ' hidden';
     C.renderStats(statsEl, s);
-    C.renderWords(s);
   }
 
   async function save(patch) { render(await S.save(patch)); }
@@ -73,7 +72,6 @@
 
   C.bindToggles(() => state, save);
   C.buildStats(statsEl, save);
-  C.bindWords(() => state, save);
   S.load().then(render);
   S.onChange(render);
 })();

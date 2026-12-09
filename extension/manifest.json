@@ -3,7 +3,7 @@
   "name": "Veil",
   "short_name": "Veil",
   "version": "1.0.0",
-  "description": "Focus for creators on X. Hide the feed, trends and other people's numbers, see only the bios you pick, and write.",
+  "description": "Focus for creators on X. Hide the feed, trends and other people's numbers, and write.",
   "icons": {
     "16": "icons/app/icon-16.png",
     "32": "icons/app/icon-32.png",
@@ -48,17 +48,6 @@
         "content/content.css"
       ],
       "run_at": "document_start"
-    },
-    {
-      "matches": [
-        "https://x.com/*",
-        "https://twitter.com/*"
-      ],
-      "js": [
-        "content/bios.js"
-      ],
-      "run_at": "document_start",
-      "world": "MAIN"
     }
   ],
   "commands": {

@@ -30,16 +30,6 @@
           </div>
           <button class="toggle" role="switch" aria-checked="false" aria-labelledby="writing-label" data-setting="writingMode"></button>
         </div>
-        <button class="option option-link" type="button" data-go="bio">
-          <div class="text">
-            <p class="t-label-md c-primary">Bio feed</p>
-            <p class="t-body-sm c-tertiary">Only people whose bio has your words</p>
-          </div>
-          <span class="value">
-            <span class="t-body-md c-tertiary" id="bio-value">Off</span>
-            <span class="icon icon-chevron-right c-tertiary" aria-hidden="true"></span>
-          </span>
-        </button>
       </div>
       <div class="divider"></div>
       <button class="footer-link" type="button" data-go="hides">
@@ -120,41 +110,6 @@
           </div>
           <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-badge" data-setting="hide.notificationBadge"></button>
         </div>
-      </div>
-    </section>
-
-    <!-- Bio feed -->
-    <section class="view" id="view-bio" hidden aria-labelledby="bio-title">
-      <header class="header">
-        <button class="back" type="button" data-go="main" aria-label="Back"><span class="icon icon-arrow-left" aria-hidden="true"></span></button>
-        <p class="t-label-lg c-primary" id="bio-title">Bio feed</p>
-      </header>
-      <div class="master">
-        <div class="option option-master" data-row-for="bioFeed.on">
-          <div class="text">
-            <p class="t-label-md c-primary" id="l-bio">Show only these bios</p>
-            <p class="t-body-sm c-tertiary">Only people who match below</p>
-          </div>
-          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-bio" data-setting="bioFeed.on"></button>
-        </div>
-      </div>
-      <div class="words-block">
-          <div class="words" data-words="words">
-            <label class="t-label-md c-primary" for="p-word-input">Bio words</label>
-            <div class="word-field">
-              <input class="t-body-md" id="p-word-input" type="text" placeholder="Add a word, like Founder" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
-            </div>
-            <p class="t-caption c-secondary">Press Enter to add. Whole words, any case.</p>
-            <ul class="chips" data-word-list aria-label="Bio words"></ul>
-          </div>
-          <div class="words" data-words="locations">
-            <label class="t-label-md c-primary" for="p-loc-input">Locations</label>
-            <div class="word-field">
-              <input class="t-body-md" id="p-loc-input" type="text" placeholder="Add a place, like San Francisco" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
-            </div>
-            <p class="t-caption c-secondary">From their profile. Leave empty for anywhere.</p>
-            <ul class="chips" data-word-list aria-label="Locations"></ul>
-          </div>
       </div>
     </section>
 

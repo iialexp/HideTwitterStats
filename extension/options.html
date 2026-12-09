@@ -126,42 +126,6 @@
       </div>
     </section>
 
-    <!-- Bio feed -->
-    <section class="group" aria-labelledby="h-bio">
-      <div class="heading">
-        <h2 class="t-label-lg c-primary" id="h-bio">Bio feed</h2>
-        <p class="t-body-sm c-secondary">Your Home feed shows only posts from people whose bio has one of your words and, if you add places, whose profile location matches one. Works even while Focus hides the feed.</p>
-      </div>
-      <div class="card">
-        <div class="row" data-row-for="bioFeed.on">
-          <div class="text">
-            <p class="t-label-md c-primary" id="o-bio">Show only these bios</p>
-            <p class="t-body-sm c-tertiary">For you and Following</p>
-          </div>
-          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-bio" data-setting="bioFeed.on"></button>
-        </div>
-        <div class="divider"></div>
-        <div class="row row-words">
-          <div class="words" data-words="words">
-            <label class="t-label-md c-primary" for="o-word-input">Bio words</label>
-            <div class="word-field">
-              <input class="t-body-md" id="o-word-input" type="text" placeholder="Add a word, like Founder" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
-            </div>
-            <p class="t-caption c-secondary">Press Enter to add. Whole words, any case.</p>
-            <ul class="chips" data-word-list aria-label="Bio words"></ul>
-          </div>
-          <div class="words" data-words="locations">
-            <label class="t-label-md c-primary" for="o-loc-input">Locations</label>
-            <div class="word-field">
-              <input class="t-body-md" id="o-loc-input" type="text" placeholder="Add a place, like San Francisco" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
-            </div>
-            <p class="t-caption c-secondary">From their profile. Leave empty for anywhere.</p>
-            <ul class="chips" data-word-list aria-label="Locations"></ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Keyboard shortcuts -->
     <section class="group" aria-labelledby="h-keys">
       <div class="heading">
@@ -220,7 +184,7 @@
         <div class="row">
           <div class="text">
             <p class="t-label-md c-primary">Reset all settings</p>
-            <p class="t-body-sm c-tertiary">Focus, Writing mode and Bio feed go back to the defaults.</p>
+            <p class="t-body-sm c-tertiary">Focus, Writing mode and shortcuts go back to the defaults.</p>
           </div>
           <button class="btn btn-secondary t-label-sm" type="button" id="reset">Reset</button>
         </div>

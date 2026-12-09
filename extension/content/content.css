@@ -9,12 +9,6 @@ html.veil-feed[data-veil-route="home"] [data-testid="primaryColumn"] [data-testi
   display: none !important;
 }
 
-/* ---------- Bio feed: Home shows only authors whose bio has one of your words (content.js marks posts) ---------- */
-html.veil-bio[data-veil-route="home"] [data-veil-bio="miss"],
-html.veil-bio[data-veil-route="home"] [data-veil-bio="wait"] {
-  display: none !important;
-}
-
 /* ---------- Trends: What's happening and Explore ---------- */
 html.veil-trends [data-testid="sidebarColumn"] section:has([data-testid="trend"]),
 html.veil-trends [data-testid="sidebarColumn"] div:has(> div > [aria-label^="Timeline: Trending"]),
