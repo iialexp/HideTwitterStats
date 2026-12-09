@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Veil</title>
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Focus: one switch, details one level down -->
+  <main class="card">
+
+    <!-- Focus / On and Focus / Off -->
+    <section class="view" id="view-main" aria-labelledby="focus-title">
+      <div class="focus">
+        <div class="statement">
+          <p class="t-h2 c-primary" id="focus-title">Focus is on</p>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="focus-title" data-setting="focus"></button>
+        </div>
+        <p class="t-body-sm c-secondary" id="focus-summary"></p>
+      </div>
+      <div class="divider"></div>
+      <div class="body">
+        <div class="option" data-row-for="writingMode">
+          <div class="text">
+            <p class="t-label-md c-primary" id="writing-label">Writing mode</p>
+            <p class="t-body-sm c-tertiary">Only the composer and your own posts</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="writing-label" data-setting="writingMode"></button>
+        </div>
+        <button class="option option-link" type="button" data-go="bio">
+          <div class="text">
+            <p class="t-label-md c-primary">Bio feed</p>
+            <p class="t-body-sm c-tertiary">Only people whose bio has your words</p>
+          </div>
+          <span class="value">
+            <span class="t-body-md c-tertiary" id="bio-value">Off</span>
+            <span class="icon icon-chevron-right c-tertiary" aria-hidden="true"></span>
+          </span>
+        </button>
+      </div>
+      <div class="divider"></div>
+      <button class="footer-link" type="button" data-go="hides">
+        <span class="t-label-md c-secondary">What Focus hides<span class="count" id="hides-count">6</span></span>
+        <span class="icon icon-chevron-right" aria-hidden="true"></span>
+      </button>
+    </section>
+
+    <!-- Focus / What Focus hides -->
+    <section class="view" id="view-hides" hidden aria-labelledby="hides-title">
+      <header class="header">
+        <button class="back" type="button" data-go="main" aria-label="Back"><span class="icon icon-arrow-left" aria-hidden="true"></span></button>
+        <p class="t-label-lg c-primary" id="hides-title">What Focus hides</p>
+      </header>
+      <div class="options">
+        <div class="option" data-row-for="hide.homeFeed">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-feed">Home feed</p>
+            <p class="t-body-sm c-tertiary">For you and Following</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-feed" data-setting="hide.homeFeed"></button>
+        </div>
+        <div class="option" data-row-for="hide.trends">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-trends">Trends</p>
+            <p class="t-body-sm c-tertiary">What’s happening and Explore</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-trends" data-setting="hide.trends"></button>
+        </div>
+        <div class="option" data-row-for="hide.todaysNews">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-news">News and sports</p>
+            <p class="t-body-sm c-tertiary">Today’s News, scores and more</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-news" data-setting="hide.todaysNews"></button>
+        </div>
+        <div class="option" data-row-for="hide.whoToFollow">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-wtf">Who to follow</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-wtf" data-setting="hide.whoToFollow"></button>
+        </div>
+        <div class="option" data-row-for="hide.numbers">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-numbers">Other people’s numbers</p>
+            <div class="veil-preview t-body-sm c-tertiary" aria-hidden="true">
+              <span>Likes <i class="veiled"></i></span>
+              <span>Reposts <i class="veiled"></i></span>
+              <span>Views <i class="veiled"></i></span>
+            </div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-numbers" data-setting="hide.numbers"></button>
+        </div>
+        <div class="option" data-row-for="hide.followCounts">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-follow">Your followers and following</p>
+            <div class="veil-preview t-body-sm c-tertiary" aria-hidden="true">
+              <span><i class="veiled"></i> Following</span>
+              <span><i class="veiled"></i> Followers</span>
+            </div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-follow" data-setting="hide.followCounts"></button>
+        </div>
+        <button class="option option-link" type="button" data-go="analytics">
+          <div class="text">
+            <p class="t-label-md c-primary">Premium analytics</p>
+            <p class="t-body-sm c-tertiary">Pick which stats to hide</p>
+          </div>
+          <span class="value">
+            <span class="t-body-md c-tertiary" id="analytics-value">8 of 11</span>
+            <span class="icon icon-chevron-right c-tertiary" aria-hidden="true"></span>
+          </span>
+        </button>
+        <div class="option" data-row-for="hide.notificationBadge">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-badge">Notification badge</p>
+            <p class="t-body-sm c-tertiary">Show replies to you only</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-badge" data-setting="hide.notificationBadge"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio feed -->
+    <section class="view" id="view-bio" hidden aria-labelledby="bio-title">
+      <header class="header">
+        <button class="back" type="button" data-go="main" aria-label="Back"><span class="icon icon-arrow-left" aria-hidden="true"></span></button>
+        <p class="t-label-lg c-primary" id="bio-title">Bio feed</p>
+      </header>
+      <div class="master">
+        <div class="option option-master" data-row-for="bioFeed.on">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-bio">Show only these bios</p>
+            <p class="t-body-sm c-tertiary">Home shows posts from people whose bio has a word below</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-bio" data-setting="bioFeed.on"></button>
+        </div>
+      </div>
+      <div class="words-block">
+          <div class="words" data-words>
+            <label class="t-label-md c-primary" for="p-word-input">Bio words</label>
+            <div class="word-field">
+              <input class="t-body-md" id="p-word-input" type="text" placeholder="Add a word, like Founder" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
+            </div>
+            <p class="t-caption c-secondary">Press Enter to add. Whole words, any case.</p>
+            <ul class="chips" data-word-list aria-label="Bio words"></ul>
+          </div>
+      </div>
+    </section>
+
+    <!-- Focus / Premium analytics -->
+    <section class="view" id="view-analytics" hidden aria-labelledby="analytics-title">
+      <header class="header">
+        <button class="back" type="button" data-go="hides" aria-label="Back"><span class="icon icon-arrow-left" aria-hidden="true"></span></button>
+        <p class="t-label-lg c-primary" id="analytics-title">Premium analytics</p>
+      </header>
+      <div class="master">
+        <div class="option option-master" data-row-for="hide.analytics">
+          <div class="text">
+            <p class="t-label-md c-primary" id="l-analytics">Hide during Focus</p>
+            <p class="t-body-sm c-tertiary" id="analytics-count">Hiding 8 of 11 stats</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="l-analytics" data-setting="hide.analytics"></button>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+    </section>
+
+  </main>
+  <script src="shared/settings.js"></script>
+  <script src="shared/controls.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

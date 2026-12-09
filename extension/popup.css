@@ -1,0 +1,118 @@
+/* Popup: "1 · Focus: one switch, details one level down". Width 360. */
+
+body {
+  width: 360px;
+  background: var(--bg-surface);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  background: var(--bg-surface);
+  overflow: hidden;
+}
+
+/* Preview frame (popup.html?frame): draws the card as Figma does, for side-by-side checks. */
+html.framed body { width: auto; padding: 40px; background: var(--bg-canvas); }
+html.framed .card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 1px 4px rgb(12 12 13 / 0.1), 0 1px 4px rgb(12 12 13 / 0.05);
+}
+
+.view { display: flex; flex-direction: column; width: 100%; }
+.view[hidden] { display: none; }
+
+/* Focus statement */
+.focus {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xs);
+  padding: var(--spacing-lg) 20px;
+}
+.statement { display: flex; align-items: center; justify-content: space-between; }
+
+.body { padding: var(--spacing-sm) 20px; }
+.body .option { padding: var(--spacing-sm) 0; }
+.body .option:hover { background: none; }
+
+/* Footer link: What Focus hides */
+.footer-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg) var(--spacing-lg) 20px;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.footer-link:hover { background: var(--bg-subtle); }
+.footer-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.footer-link .count { margin-left: 8px; }
+
+/* Sub-screen header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: var(--spacing-sm) var(--spacing-lg) var(--spacing-sm) var(--spacing-md);
+}
+.back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  cursor: pointer;
+}
+.back:hover { background: var(--bg-hover); }
+.back:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
+
+/* Option rows */
+.options { display: flex; flex-direction: column; padding: 0 var(--spacing-sm) var(--spacing-sm); }
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.option:hover { background: var(--bg-subtle); }
+.option .text { display: flex; flex: 1 0 0; flex-direction: column; min-width: 0; }
+.option-link { border: 0; background: none; text-align: left; }
+.option-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.option .value { display: flex; align-items: center; gap: var(--spacing-xs); flex-shrink: 0; }
+
+.veil-preview { display: flex; align-items: center; gap: var(--spacing-md); }
+.veil-preview span { display: inline-flex; align-items: center; gap: var(--spacing-xs); white-space: nowrap; }
+
+/* Bio feed */
+.option-master .text p.t-body-sm { white-space: normal; }
+.words-block { padding: var(--spacing-md) 20px var(--spacing-lg); }
+
+/* Premium analytics */
+.master { padding: 0 var(--spacing-sm) var(--spacing-xs); }
+.option-master, .option-master:hover { background: var(--bg-subtle); }
+.option-master .text p.t-label-md { white-space: nowrap; }
+
+.stats { display: flex; flex-direction: column; padding: 0 var(--spacing-sm) var(--spacing-md); }
+.stats.off { opacity: 0.5; }
+.stat-group { padding: var(--spacing-sm) var(--spacing-md) var(--spacing-xs); }
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+.stat:hover { background: var(--bg-subtle); }
+.stat .stat-value { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; }

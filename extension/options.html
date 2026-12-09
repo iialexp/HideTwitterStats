@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Veil settings</title>
+  <link rel="stylesheet" href="shared/tokens.css">
+  <link rel="stylesheet" href="shared/ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="column">
+    <header class="title">
+      <p class="t-label-md c-tertiary">Veil</p>
+      <h1 class="t-h1 c-primary">Settings</h1>
+    </header>
+
+    <!-- Focus -->
+    <section class="group" aria-labelledby="h-focus">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-focus">Focus</h2>
+        <p class="t-body-sm c-secondary">Focus hides what pulls you away from writing. Your posts and replies always stay.</p>
+      </div>
+      <div class="card">
+        <div class="row" data-row-for="focusOnOpen">
+          <div class="text"><p class="t-label-md c-primary" id="o-open">Turn on Focus when x.com opens</p></div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-open" data-setting="focusOnOpen"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.homeFeed">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-feed">Home feed</p>
+            <p class="t-body-sm c-tertiary">For you and Following</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-feed" data-setting="hide.homeFeed"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.trends">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-trends">Trends</p>
+            <p class="t-body-sm c-tertiary">What’s happening and Explore</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-trends" data-setting="hide.trends"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.todaysNews">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-news">News and sports</p>
+            <p class="t-body-sm c-tertiary">Today’s News, scores and more</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-news" data-setting="hide.todaysNews"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.whoToFollow">
+          <div class="text"><p class="t-label-md c-primary" id="o-wtf">Who to follow</p></div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-wtf" data-setting="hide.whoToFollow"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.numbers">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-numbers">Other people’s numbers</p>
+            <div class="veil-preview t-body-sm c-tertiary" aria-hidden="true">
+              <span>Likes <i class="veiled"></i></span>
+              <span>Reposts <i class="veiled"></i></span>
+              <span>Views <i class="veiled"></i></span>
+            </div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-numbers" data-setting="hide.numbers"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.followCounts">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-follow">Your followers and following</p>
+            <div class="veil-preview t-body-sm c-tertiary" aria-hidden="true">
+              <span><i class="veiled"></i> Following</span>
+              <span><i class="veiled"></i> Followers</span>
+            </div>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-follow" data-setting="hide.followCounts"></button>
+        </div>
+        <div class="divider"></div>
+        <button class="row row-link" type="button" id="analytics-row" aria-expanded="false" aria-controls="analytics-panel">
+          <div class="text"><p class="t-label-md c-primary">Premium analytics</p></div>
+          <span class="value">
+            <span class="t-body-md c-tertiary" id="analytics-value">8 of 11 hidden</span>
+            <span class="icon icon-chevron-right c-tertiary" aria-hidden="true"></span>
+          </span>
+        </button>
+        <div class="analytics-panel" id="analytics-panel" hidden>
+          <div class="row row-sub" data-row-for="hide.analytics">
+            <div class="text"><p class="t-label-md c-primary" id="o-analytics">Hide during Focus</p></div>
+            <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-analytics" data-setting="hide.analytics"></button>
+          </div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="hide.notificationBadge">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-badge">Notification badge</p>
+            <p class="t-body-sm c-tertiary">Show replies to you only</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-badge" data-setting="hide.notificationBadge"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Writing mode -->
+    <section class="group" aria-labelledby="h-writing">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-writing">Writing mode</h2>
+        <p class="t-body-sm c-secondary">Shows only the composer and your own posts.</p>
+      </div>
+      <div class="card">
+        <div class="row" data-row-for="focusOffWhileWriting">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-focusoff">Turn off Focus while writing</p>
+            <p class="t-body-sm c-tertiary">Writing mode already hides everything else</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-focusoff" data-setting="focusOffWhileWriting"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row" data-row-for="leaveWritingAfterPost">
+          <div class="text"><p class="t-label-md c-primary" id="o-leave">Leave Writing mode after you post</p></div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-leave" data-setting="leaveWritingAfterPost"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bio feed -->
+    <section class="group" aria-labelledby="h-bio">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-bio">Bio feed</h2>
+        <p class="t-body-sm c-secondary">Your Home feed shows only posts from people whose bio has one of your words, even while Focus hides the feed.</p>
+      </div>
+      <div class="card">
+        <div class="row" data-row-for="bioFeed.on">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-bio">Show only these bios</p>
+            <p class="t-body-sm c-tertiary">For you and Following</p>
+          </div>
+          <button class="toggle" role="switch" aria-checked="false" aria-labelledby="o-bio" data-setting="bioFeed.on"></button>
+        </div>
+        <div class="divider"></div>
+        <div class="row row-words">
+          <div class="words" data-words>
+            <label class="t-label-md c-primary" for="o-word-input">Bio words</label>
+            <div class="word-field">
+              <input class="t-body-md" id="o-word-input" type="text" placeholder="Add a word, like Founder" maxlength="40" autocomplete="off" spellcheck="false" data-word-input>
+            </div>
+            <p class="t-caption c-secondary">Press Enter to add. Whole words, any case.</p>
+            <ul class="chips" data-word-list aria-label="Bio words"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Keyboard shortcuts -->
+    <section class="group" aria-labelledby="h-keys">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-keys">Keyboard shortcuts</h2>
+        <p class="t-body-sm c-secondary">Work on x.com. Set them in chrome://extensions/shortcuts.</p>
+      </div>
+      <div class="card">
+        <div class="row row-keys">
+          <div class="text"><p class="t-label-md c-primary">Turn Focus on or off</p></div>
+          <span class="shortcut" data-command="toggle-focus"></span>
+          <button class="btn btn-ghost t-label-sm" type="button" data-shortcuts>Change</button>
+        </div>
+        <div class="divider"></div>
+        <div class="row row-keys">
+          <div class="text"><p class="t-label-md c-primary">Open Writing mode</p></div>
+          <span class="shortcut" data-command="toggle-writing"></span>
+          <button class="btn btn-ghost t-label-sm" type="button" data-shortcuts>Change</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Appearance -->
+    <section class="group" aria-labelledby="h-appearance">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-appearance">Appearance</h2>
+      </div>
+      <div class="card">
+        <div class="row">
+          <div class="text">
+            <p class="t-label-md c-primary" id="o-theme">Theme</p>
+            <p class="t-body-sm c-tertiary">The popup and this page</p>
+          </div>
+          <span class="select">
+            <select class="t-body-md" id="theme" aria-labelledby="o-theme">
+              <option value="system">Match system</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+            <span class="icon icon-chevron-down" aria-hidden="true"></span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="group" aria-labelledby="h-about">
+      <div class="heading">
+        <h2 class="t-label-lg c-primary" id="h-about">About</h2>
+      </div>
+      <div class="card">
+        <div class="row row-single">
+          <div class="text"><p class="t-label-md c-primary">Version</p></div>
+          <span class="t-body-md c-tertiary" id="version">1.0.0</span>
+        </div>
+        <div class="divider"></div>
+        <div class="row">
+          <div class="text">
+            <p class="t-label-md c-primary">Reset all settings</p>
+            <p class="t-body-sm c-tertiary">Focus, Writing mode and Bio feed go back to the defaults.</p>
+          </div>
+          <button class="btn btn-secondary t-label-sm" type="button" id="reset">Reset</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="shared/settings.js"></script>
+  <script src="shared/controls.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

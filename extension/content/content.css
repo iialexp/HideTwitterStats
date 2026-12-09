@@ -1,0 +1,147 @@
+/* Veil on x.com. Classes on <html> come from content.js:
+   veil-feed, veil-trends, veil-wtf, veil-numbers, veil-analytics, veil-badge (Focus) and veil-writing.
+   X has no stable class names, so rules lean on data-testid and aria attributes. */
+
+/* ---------- Home feed: For you and Following ---------- */
+html.veil-feed[data-veil-route="home"] [data-testid="primaryColumn"] section[role="region"],
+html.veil-feed[data-veil-route="home"] [data-testid="primaryColumn"] [role="tablist"],
+html.veil-feed[data-veil-route="home"] [data-testid="primaryColumn"] [data-testid="ScrollSnap-List"] {
+  display: none !important;
+}
+
+/* ---------- Bio feed: Home shows only authors whose bio has one of your words (content.js marks posts) ---------- */
+html.veil-bio[data-veil-route="home"] [data-veil-bio="miss"],
+html.veil-bio[data-veil-route="home"] [data-veil-bio="wait"] {
+  display: none !important;
+}
+
+/* ---------- Trends: What's happening and Explore ---------- */
+html.veil-trends [data-testid="sidebarColumn"] section:has([data-testid="trend"]),
+html.veil-trends [data-testid="sidebarColumn"] div:has(> div > [aria-label^="Timeline: Trending"]),
+html.veil-trends [data-testid="sidebarColumn"] [aria-label^="Timeline: Trending"],
+html.veil-trends [data-testid="sidebarColumn"] [aria-label^="Timeline: Explore"],
+html.veil-trends a[data-testid="AppTabBar_Explore_Link"],
+html.veil-trends[data-veil-route="explore"] [data-testid="primaryColumn"] section[role="region"],
+html.veil-trends[data-veil-route="explore"] [data-testid="primaryColumn"] [role="tablist"] {
+  display: none !important;
+}
+
+/* ---------- News and sports: sidebar cards such as Today's News and scores (content.js marks them) ---------- */
+html.veil-news [data-veil-news] {
+  display: none !important;
+}
+
+/* ---------- Who to follow ---------- */
+html.veil-wtf [data-testid="sidebarColumn"] aside:has([data-testid="UserCell"]),
+html.veil-wtf [data-testid="sidebarColumn"] div:has(> aside [data-testid="UserCell"]),
+html.veil-wtf[data-veil-route="home"] [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]),
+html.veil-wtf[data-veil-route="status"] [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]) {
+  display: none !important;
+}
+
+/* ---------- Other people's numbers: likes, reposts, views ----------
+   A veiled number stands in for the digits. Your own posts keep theirs. */
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) :is(
+  [data-testid="reply"], [data-testid="retweet"], [data-testid="unretweet"],
+  [data-testid="like"], [data-testid="unlike"], [data-testid="bookmark"], [data-testid="removeBookmark"],
+  a[href$="/analytics"]
+) [data-testid="app-text-transition-container"],
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) a:is(
+  [href$="/retweets"], [href$="/quotes"], [href$="/likes"], [href$="/bookmarks"]
+) > span:first-child,
+html.veil-analytics [data-veil-num] {
+  position: relative !important;
+  min-width: 20px;
+}
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) :is(
+  [data-testid="reply"], [data-testid="retweet"], [data-testid="unretweet"],
+  [data-testid="like"], [data-testid="unlike"], [data-testid="bookmark"], [data-testid="removeBookmark"],
+  a[href$="/analytics"]
+) [data-testid="app-text-transition-container"] > *,
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) a:is(
+  [href$="/retweets"], [href$="/quotes"], [href$="/likes"], [href$="/bookmarks"]
+) > span:first-child > *,
+html.veil-analytics [data-veil-num] > * {
+  visibility: hidden !important;
+}
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) :is(
+  [data-testid="reply"], [data-testid="retweet"], [data-testid="unretweet"],
+  [data-testid="like"], [data-testid="unlike"], [data-testid="bookmark"], [data-testid="removeBookmark"],
+  a[href$="/analytics"]
+) [data-testid="app-text-transition-container"]::after,
+html.veil-numbers article[data-testid="tweet"]:not([data-veil-own]) a:is(
+  [href$="/retweets"], [href$="/quotes"], [href$="/likes"], [href$="/bookmarks"]
+) > span:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 20px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: rgb(128 128 128 / 0.25);
+  visibility: visible;
+}
+
+/* ---------- Your followers and following: veil the count, keep the word ---------- */
+html.veil-follow a[data-veil-follow] > span:first-child {
+  position: relative !important;
+  display: inline-block;
+  min-width: 20px;
+}
+html.veil-follow a[data-veil-follow] > span:first-child > * { visibility: hidden !important; }
+html.veil-follow a[data-veil-follow] > span:first-child::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 20px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: rgb(128 128 128 / 0.25);
+}
+
+/* ---------- Premium analytics: the stats you picked ---------- */
+html.veil-analytics [data-veil-num] { color: transparent !important; }
+html.veil-analytics [data-veil-num]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 40px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: rgb(128 128 128 / 0.25);
+}
+
+/* Charts with a hidden series (for example Posts / Replies): blur the plot, block its hover
+   tooltip, and veil axis numbers. Numbers drawn inside the SVG are just made invisible. */
+html.veil-analytics [data-veil-chart] { pointer-events: none !important; }
+html.veil-analytics [data-veil-plot] {
+  filter: blur(10px) !important;
+  opacity: 0.5 !important;
+}
+html.veil-analytics :is(text, tspan)[data-veil-num] { fill: transparent !important; }
+html.veil-analytics :is(text, tspan)[data-veil-num]::after { content: none; }
+
+/* ---------- Notification badge ---------- */
+html.veil-badge a[data-testid="AppTabBar_Notifications_Link"] [aria-live="polite"],
+html.veil-badge a[data-testid="AppTabBar_Notifications_Link"] [aria-label*="unread"] {
+  display: none !important;
+}
+
+/* ---------- Writing mode: only the composer and your own posts ---------- */
+html.veil-writing [data-testid="sidebarColumn"],
+html.veil-writing[data-veil-route="home"] [data-testid="primaryColumn"] section[role="region"],
+html.veil-writing[data-veil-route="home"] [data-testid="primaryColumn"] [role="tablist"],
+html.veil-writing [data-testid="cellInnerDiv"]:has(article[data-testid="tweet"]:not([data-veil-own])),
+html.veil-writing [data-testid="cellInnerDiv"]:has([data-testid="UserCell"]),
+html.veil-writing header[role="banner"] nav[role="navigation"] > a:not(
+  [data-testid="AppTabBar_Home_Link"], [data-testid="AppTabBar_Profile_Link"]
+),
+html.veil-writing header[role="banner"] nav[role="navigation"] > [data-testid="AppTabBar_More_Menu"] {
+  display: none !important;
+}

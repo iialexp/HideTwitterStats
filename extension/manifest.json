@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "Veil",
+  "short_name": "Veil",
+  "version": "1.0.0",
+  "description": "Focus for creators on X. Hide the feed, trends and other people's numbers, see only the bios you pick, and write.",
+  "action": {
+    "default_title": "Veil",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://x.com/*",
+    "https://twitter.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "shared/settings.js",
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content/bios.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "commands": {
+    "toggle-focus": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
+      "description": "Turn Focus on or off"
+    },
+    "toggle-writing": {
+      "suggested_key": {
+        "default": "Alt+Shift+W"
+      },
+      "description": "Open Writing mode"
+    }
+  }
+}

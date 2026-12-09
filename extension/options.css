@@ -1,0 +1,110 @@
+/* Options page: "4 · Settings: the options page". Column 640, canvas background. */
+
+body {
+  min-height: 100vh;
+  background: var(--bg-canvas);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 60px 24px 96px;
+}
+
+h1, h2 { margin: 0; }
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%;
+  max-width: 640px;
+}
+
+.title { display: flex; flex-direction: column; gap: var(--spacing-xs); padding: 0 var(--spacing-xs); }
+
+.group { display: flex; flex-direction: column; gap: var(--spacing-sm); }
+.heading { display: flex; flex-direction: column; gap: var(--spacing-2xs); padding: 0 var(--spacing-xs); }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-lg);
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+}
+.row[data-row-for] { cursor: pointer; }
+.row .text { display: flex; flex: 1 0 0; flex-direction: column; gap: var(--spacing-2xs); min-width: 0; }
+.row .value { display: flex; align-items: center; gap: var(--spacing-xs); flex-shrink: 0; }
+
+.row-link {
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.row-link:hover { background: var(--bg-subtle); }
+.row-link:focus-visible { outline: 2px solid var(--border-focus); outline-offset: -2px; }
+.row-link .icon { transition: transform 160ms ease-out; }
+.row-link[aria-expanded="true"] .icon { transform: rotate(90deg); }
+
+.veil-preview { display: flex; align-items: center; gap: var(--spacing-md); }
+.veil-preview span { display: inline-flex; align-items: center; gap: var(--spacing-xs); white-space: nowrap; }
+
+/* Premium analytics opens in place: the same list as the popup. Not drawn in Figma. */
+.analytics-panel { padding: 0 var(--spacing-sm) var(--spacing-md); }
+.analytics-panel[hidden] { display: none; }
+.row-sub { padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--radius-md); background: var(--bg-subtle); }
+.stats { display: flex; flex-direction: column; }
+.stats.off { opacity: 0.5; }
+.stat-group { padding: var(--spacing-sm) var(--spacing-md) var(--spacing-xs); }
+.stat {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: 6px var(--spacing-md);
+  border-radius: var(--radius-md);
+}
+.stat:hover { background: var(--bg-subtle); }
+.stat .stat-value { display: flex; align-items: center; flex-shrink: 0; white-space: nowrap; }
+
+.row-words { padding-bottom: var(--spacing-lg); }
+.row-words .words { flex: 1 0 0; }
+
+/* Shortcut keys */
+.shortcut { display: flex; align-items: center; gap: var(--spacing-xs); flex-shrink: 0; }
+.key {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-2xs) var(--spacing-sm);
+  border-radius: 6px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+.shortcut .unset { color: var(--text-tertiary); }
+
+/* Select: 176 x 40 trigger */
+.select { position: relative; display: flex; flex-shrink: 0; width: 176px; }
+.select select {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 40px;
+  padding: 0 36px 0 var(--spacing-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: inherit;
+  cursor: pointer;
+}
+.select select:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 0; }
+.select .icon { position: absolute; right: var(--spacing-md); top: 12px; pointer-events: none; }
