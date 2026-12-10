@@ -108,6 +108,26 @@ html.veil-own-numbers article[data-testid="tweet"][data-veil-own] a[href$="/like
   visibility: visible;
 }
 
+/* Numbers content.js found by their label ("93 Views") on your post's own page. */
+html.veil-own-numbers article[data-veil-own] [data-veil-ownnum] {
+  position: relative !important;
+  display: inline-block;
+  min-width: 20px;
+  color: transparent !important;
+}
+html.veil-own-numbers article[data-veil-own] [data-veil-ownnum="whole"] { min-width: 0; }
+html.veil-own-numbers article[data-veil-own] [data-veil-ownnum]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 20px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: rgb(128 128 128 / 0.25);
+}
+
 /* ---------- Your followers and following: veil the count, keep the word ---------- */
 html.veil-follow a[data-veil-follow] > span:first-child {
   position: relative !important;

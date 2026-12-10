@@ -79,6 +79,35 @@
     }
   }
 
+  /* ---------- Your likes and views ----------
+     CSS covers the counts inside the like button and the views link. On a post's own page X shows
+     views as plain text ("93 Views") under the post, and sometimes a like count outside the button,
+     so find those by their label and mark the number. Your own posts only. */
+  const COUNT = /^[\d.,]+\s?[KMB]?$/i;
+  const COUNT_WITH_LABEL = /^[\d.,]+\s?[KMB]?\s+(views?|likes?)$/i;
+  function markOwnNumbers() {
+    for (const a of document.querySelectorAll('article[data-testid="tweet"][data-veil-own]')) {
+      for (const el of a.querySelectorAll('span')) {
+        if (el.children.length) continue;
+        const t = (el.textContent || '').trim();
+        if (COUNT_WITH_LABEL.test(t)) { el.setAttribute('data-veil-ownnum', 'whole'); continue; }
+        if (!/^(views?|likes?)$/i.test(t)) continue;
+        let box = el.parentElement;
+        for (let i = 0; i < 3 && box && box !== a; i++, box = box.parentElement) {
+          const num = Array.from(box.querySelectorAll('span')).find(
+            (n) => n !== el && n.children.length === 0 && COUNT.test((n.textContent || '').trim()));
+          if (num) { num.setAttribute('data-veil-ownnum', ''); break; }
+        }
+      }
+      // The like count, wherever X puts it inside the like button.
+      for (const b of a.querySelectorAll('[data-testid="like"], [data-testid="unlike"]')) {
+        for (const n of b.querySelectorAll('span')) {
+          if (n.children.length === 0 && COUNT.test((n.textContent || '').trim())) n.setAttribute('data-veil-ownnum', '');
+        }
+      }
+    }
+  }
+
   /* ---------- Your followers and following ----------
      Mark the count links that point at your own profile: /you/following, /you/followers. */
   function markFollowCounts() {
@@ -217,6 +246,7 @@
       markPosts(document);
       if (html.classList.contains('veil-news')) markNews();
       if (html.classList.contains('veil-follow')) markFollowCounts();
+      if (html.classList.contains('veil-own-numbers')) markOwnNumbers();
       if (html.classList.contains('veil-analytics')) veilAnalytics();
       cleanTitle();
     });
