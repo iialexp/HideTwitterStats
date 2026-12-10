@@ -58,9 +58,14 @@
 
   /* ---------- Your own posts ---------- */
   function findHandle() {
+    // 1. The Profile link in the left menu.
     const link = document.querySelector('a[data-testid="AppTabBar_Profile_Link"]');
     const href = link && link.getAttribute('href');
-    if (href) ownHandle = href.replace(/^\//, '').split('/')[0].toLowerCase();
+    if (href) { ownHandle = href.replace(/^\//, '').split('/')[0].toLowerCase(); return; }
+    // 2. The account button at the bottom of the left menu shows "@handle".
+    const acct = document.querySelector('[data-testid="SideNav_AccountSwitcher_Button"]');
+    const m = acct && (acct.textContent || '').match(/@([A-Za-z0-9_]{1,15})/);
+    if (m) ownHandle = m[1].toLowerCase();
   }
 
   function markPosts(rootEl) {
