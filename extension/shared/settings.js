@@ -53,6 +53,7 @@
       whoToFollow: true,
       numbers: true,
       followCounts: true,
+      ownPostNumbers: true, // likes and views on your own posts
       analytics: true,
       notificationBadge: true,
     },
@@ -135,6 +136,7 @@
     if (s.hide.whoToFollow) parts.push('who to follow');
     if (s.hide.numbers) parts.push('other people’s numbers');
     if (s.hide.followCounts) parts.push('your follower counts');
+    if (s.hide.ownPostNumbers) parts.push('your likes and views');
     if (s.hide.analytics && hiddenStatCount(s) > 0) parts.push(hiddenStatCount(s) + ' Premium stats');
     if (s.hide.notificationBadge) parts.push('the notification badge');
     if (parts.length === 0) return 'Nothing is hidden. Pick what Focus hides below.';

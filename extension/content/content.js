@@ -30,6 +30,7 @@
       'veil-wtf': on && h.whoToFollow,
       'veil-numbers': on && h.numbers,
       'veil-follow': on && h.followCounts,
+      'veil-own-numbers': on && h.ownPostNumbers,
       'veil-analytics': on && h.analytics,
       'veil-badge': on && h.notificationBadge,
       'veil-writing': settings.writingMode,

@@ -1,6 +1,6 @@
 # Veil
 
-A Chrome extension for creators on X (Twitter). Focus hides the feed, trends, news, who to follow, other people's numbers, your follower counts, Premium analytics stats and the notification badge. Writing mode leaves only the composer and your own posts.
+A Chrome extension for creators on X (Twitter). Focus hides the feed, trends, news, who to follow, other people's numbers, your follower counts, your own likes and views, Premium analytics stats and the notification badge. Writing mode leaves only the composer and your own posts.
 
 Works in Chrome and other Chromium browsers (Arc, Brave, Edge). The popup and settings page have light and dark themes.
 
@@ -41,5 +41,6 @@ Settings live in `chrome.storage.sync`, so they follow your Chrome profile. Ever
 - **Premium analytics** finds a stat by its label on the analytics page and veils the number next to it. If the label belongs to a chart legend (for example Posts / Replies), Veil blurs the whole chart, blocks its hover tooltip and veils the axis numbers, because the bars would give the number away. A chart is blurred if any of its series is hidden, so Posts blurs along with Replies. X's analytics page wasn't available to test against, so this is best-effort. Unhidden stats show the last value Veil read there. Until it reads one, the value spot is empty.
 - **Notification badge: "Show replies to you only".** Veil hides the unread count and the "(3)" in the tab title, and sends the bell to Mentions. It doesn't show a replies-only count yet, because X doesn't expose one.
 - **News and sports** hides X’s extra sidebar cards, such as Today’s News and NFL scores. X gives them no stable id, so Veil hides every rounded card in the sidebar except search, trends and who to follow (those have their own switches). If a card you want ever disappears, this switch is the one to turn off.
+- **Your likes and views** veils the like and view counts on your own posts only, in the feed, on your profile and on the post page. Replies, reposts and bookmarks stay visible, and other people's posts are unchanged.
 - **Your followers and following** veils the two counts on your own profile (links to /you/following and /you/followers) and keeps the words. Other people's profiles are unchanged.
 - **Premium analytics on the options page.** Clicking the row opens the popup's stat list in place.
